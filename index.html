@@ -44,7 +44,17 @@ main .wrap{padding-block:8px 40px;display:flex;flex-direction:column;gap:36px}
 section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2rem);margin:24px 0 14px;display:flex;align-items:baseline;gap:12px;text-wrap:balance}
 h2 small{font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,350px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--gold) var(--surface)}
+.grid>*{scroll-snap-align:start;min-width:0}
+@media(min-width:720px){.grid{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(min-width:1000px){.grid{grid-auto-columns:calc((100% - 32px)/3)}}
+@media(prefers-reduced-motion:no-preference){.grid{scroll-behavior:smooth}}
+.dish-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:24px 0 14px}
+.dish-heading h2{margin:0;flex-wrap:wrap;gap:4px 10px}
+.dish-nav{white-space:nowrap}
+.dish-nav button{width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--gold);border:1px solid currentColor;font-size:22px;cursor:pointer}
+.dish-nav button+button{margin-left:6px}
+.dish-nav button:disabled{opacity:.35;cursor:default}
 .card{margin:0;border-radius:10px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
 .card img{display:block;width:100%;height:auto;aspect-ratio:1670/942;object-fit:contain;background:#000}
 .card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px}
@@ -63,7 +73,7 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:24px 32px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.92rem}
 footer strong{color:var(--fg)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:8px;z-index:20}
-@media (max-width:420px){.grid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -262,6 +272,37 @@ footer strong{color:var(--fg)}
 <div class="toast" id="toast" hidden>Номер скопирован</div>
 
 <script>
+document.querySelectorAll('section .grid').forEach(row=>{
+  const title=row.closest('section').querySelector('h2');
+  const bar=document.createElement('div'), nav=document.createElement('div');
+  bar.className='dish-heading';
+  nav.className='dish-nav';
+  title.before(bar);
+  bar.append(title,nav);
+  row.setAttribute('role','region');
+  row.setAttribute('aria-label',title.textContent);
+  function arrow(dir,label){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=dir<0?'←':'→';
+    button.setAttribute('aria-label',label+' — '+title.textContent);
+    button.onclick=()=>row.scrollBy({left:dir*(row.children[1].offsetLeft-row.children[0].offsetLeft)});
+    nav.append(button);
+    return button;
+  }
+  const prev=arrow(-1,'Назад'), next=arrow(1,'Вперёд');
+  function sync(){
+    const limit=row.scrollWidth-row.clientWidth;
+    nav.hidden=limit<=1;
+    row.tabIndex=nav.hidden?-1:0;
+    prev.disabled=row.scrollLeft<=1;
+    next.disabled=row.scrollLeft>=limit-1;
+  }
+  row.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  sync();
+});
+
 (function(){
   var btn=document.getElementById('copy'),toast=document.getElementById('toast');
   function show(t){toast.textContent=t;toast.hidden=false;clearTimeout(show.t);show.t=setTimeout(function(){toast.hidden=true},1800)}
