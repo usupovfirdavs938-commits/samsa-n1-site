@@ -75,6 +75,11 @@ footer strong{color:var(--fg)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:8px;z-index:20}
 
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+main section[hidden]{display:none}
+.category-strip{display:flex;align-items:center;max-width:1180px;margin:auto}
+.category-strip .wrap{min-width:0;flex:1}
+.category-strip button{flex:none;background:transparent;border:0;color:var(--gold);width:40px;height:46px;font-size:26px;cursor:pointer}
+.category-strip button:disabled{opacity:.3;cursor:default}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -314,12 +319,46 @@ document.querySelectorAll('section .grid').forEach(row=>{
   });
   var links=[].slice.call(document.querySelectorAll('.tabs a'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  function onScroll(){
-    var y=window.scrollY+110,cur=0;
-    secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  const strip=links[0].parentElement;
+  const frame=document.createElement('div');
+  frame.className='category-strip';
+  strip.before(frame);
+  frame.append(strip);
+  let current=0;
+  function control(direction,label){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=direction<0?'‹':'›';
+    button.setAttribute('aria-label',label);
+    button.onclick=()=>links[current+direction].click();
+    if(direction<0)frame.prepend(button);
+    else frame.append(button);
+    return button;
   }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const back=control(-1,'Предыдущая категория');
+  const forward=control(1,'Следующая категория');
+  function selectCategory(){
+    current=Math.max(0,links.findIndex(link=>link.hash===location.hash));
+    secs.forEach((section,i)=>{
+      section.hidden=i!==current;
+      links[i].classList.toggle('on',i===current);
+      if(i===current)links[i].setAttribute('aria-current','true');
+      else links[i].removeAttribute('aria-current');
+    });
+    back.disabled=current===0;
+    forward.disabled=current===links.length-1;
+    const active=links[current];
+    strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left+(active.offsetWidth-strip.clientWidth)/2;
+    window.dispatchEvent(new Event('resize'));
+  }
+  links.forEach(link=>link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+    selectCategory();
+  }));
+  window.addEventListener('hashchange',selectCategory);
+  selectCategory();
 })();
 </script>
 
