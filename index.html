@@ -80,6 +80,26 @@ main section[hidden]{display:none}
 .category-strip .wrap{min-width:0;flex:1}
 .category-strip button{flex:none;background:transparent;border:0;color:var(--gold);width:40px;height:46px;font-size:26px;cursor:pointer}
 .category-strip button:disabled{opacity:.3;cursor:default}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.buy{margin:auto 12px 12px;display:grid;gap:8px}
+.buy select{min-width:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--fg);font:inherit}
+.buy button,#basket .btn{justify-content:center}
+.plist li{align-items:center;flex-wrap:wrap}
+.plist b{white-space:nowrap;margin-left:auto}
+.plist button{padding:10px 14px}
+#basketOpen{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(92%,440px);justify-content:space-between;z-index:10;box-shadow:0 3px 22px #0009;min-height:52px}
+#basket{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:20px;width:min(94%,490px);padding:18px;max-height:88dvh;overscroll-behavior:contain}
+#basket::backdrop{background:#000b}
+#basket h2{margin:0}
+.between,.step{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.step button,#closeCart{width:42px;height:42px;padding:0;font-size:22px}
+.item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+#checkout{display:grid;gap:12px;margin-top:16px}
+#checkout[hidden]{display:none}
+#checkout p{color:var(--muted);margin:0}
+#amount,.item b{color:var(--gold)}
+#manual{width:100%;height:120px}
+.toast{bottom:90px}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -362,5 +382,114 @@ document.querySelectorAll('section .grid').forEach(row=>{
 })();
 </script>
 
+<button class="btn" id="basketOpen" aria-haspopup="dialog"><span>Корзина</span><span id="summary" aria-live="polite"></span></button>
+<dialog id="basket" aria-labelledby="cartTitle">
+<div class="between"><h2 id="cartTitle">Корзина</h2><button id="closeCart" class="btn ghost" aria-label="Закрыть">×</button></div>
+<div id="lines"></div>
+<div id="checkout">
+<strong id="amount" aria-live="polite"></strong>
+<p>Самовывоз. Упаковка добавляется отдельно в разделе «Гарниры». Для подтверждения заказа позвоните в кафе.</p>
+<a class="btn" href="tel:+79991621065">Позвонить в кафе</a>
+<button class="btn ghost" id="copyOrder">Скопировать заказ</button>
+<textarea id="manual" hidden readonly aria-label="Текст заказа"></textarea>
+</div>
+</dialog>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), catalog=new Map(), cart=new Map(), controls=[];
+ const key='samsa-n1-site:cart:v1';
+ const variants={
+  'Лепёшка (целая / половина)':['Лепёшка целая','Половина лепёшки'],
+  'Манты (3–5 шт)':['Манты 3 шт','Манты 5 шт'],
+  'Соус красный / халапеньо / чесночный':['Соус красный','Халапеньо','Соус чесночный'],
+  'Чайник чая, чёрный / зелёный 1 л':['Чай чёрный 1 л','Чай зелёный 1 л'],
+  'Айран / компот 0,33 л':['Айран 0,33 л','Компот 0,33 л'],
+  'Лимонад Flavis 0,5 / 1,25 л':['Flavis 0,5 л','Flavis 1,25 л'],
+  'RC Cola 0,5 / 1 / 1,5 л':['RC Cola 0,5 л','RC Cola 1 л','RC Cola 1,5 л']
+ };
+ function button(label,action){
+   const b=document.createElement('button');
+   b.className='btn';b.textContent=label;b.onclick=action;return b;
+ }
+ document.querySelectorAll('.grid figure,.plist li').forEach(node=>{
+   const side=node.matches('li');
+   const name=node.querySelector(side?'span':'.n').firstChild.textContent.trim();
+   const prices=node.querySelector(side?'b':'.p').textContent.match(/\d+/g).map(Number);
+   const names=variants[name]||[name];
+   const box=side?node:document.createElement('div');
+   if(!side){box.className='buy';node.append(box)}
+   const select=document.createElement('select');
+   select.setAttribute('aria-label',name);
+   names.forEach((n,i)=>{
+     const price=prices[i]??prices[0];
+     catalog.set(n,price);select.add(new Option(n+' · '+price+' ₽',n));
+   });
+   if(names.length>1)box.append(select);
+   const add=button('',()=>change(select.value,1));
+   function refresh(){
+     const n=select.value,q=cart.get(n)||0;
+     add.textContent=q?'Добавить ещё · '+q:'В корзину';
+     add.setAttribute('aria-label',add.textContent+' — '+n);
+   }
+   select.onchange=refresh;controls.push(refresh);box.append(add);
+ });
+ try{
+   for(const [name,q] of JSON.parse(localStorage.getItem(key)||'[]'))
+     if(catalog.has(name)&&Number.isSafeInteger(q)&&q>0&&q<=999)cart.set(name,q);
+ }catch{}
+ function change(name,delta){
+   const q=(cart.get(name)||0)+delta;
+   if(q>999)return;
+   if(q>0)cart.set(name,q);else cart.delete(name);
+   try{localStorage.setItem(key,JSON.stringify([...cart]))}catch{}
+   render();
+ }
+ let order;
+ function render(){
+   controls.forEach(f=>f());
+   const lines=el('lines');
+   lines.replaceChildren();
+   el('manual').hidden=true;
+   el('copyOrder').textContent='Скопировать заказ';
+   let count=0,sum=0;
+   const text=['Самса №1 · Самовывоз'];
+   for(const [name,q] of cart){
+     const cost=catalog.get(name)*q;
+     count+=q;sum+=cost;
+     text.push(name+' × '+q+' — '+cost+' ₽');
+     const row=document.createElement('div');
+     row.className='item';
+     row.innerHTML='<strong></strong><div class="between"><div class="step"></div><b></b></div>';
+     row.firstChild.textContent=name;
+     row.querySelector('b').textContent=cost+' ₽';
+     const step=row.querySelector('.step');
+     for(const d of [-1,1]){
+       const b=button(d<0?'−':'+',()=>{
+         const i=[...lines.children].indexOf(row);
+         change(name,d);
+         const target=lines.children[Math.min(i,cart.size-1)];
+         (target?.querySelectorAll('button')[d<0?0:1]||el('closeCart')).focus({preventScroll:true});
+       });
+       b.classList.add('ghost');
+       b.setAttribute('aria-label',(d<0?'Уменьшить количество — ':'Добавить — ')+name);
+       step.append(b);if(d<0)step.append(String(q));
+     }
+     lines.append(row);
+   }
+   if(!count)lines.textContent='Корзина пока пуста. Выберите блюда в меню.';
+   el('checkout').hidden=!count;
+   el('summary').textContent=count?count+' шт. · '+sum+' ₽':'0 ₽';
+   el('amount').textContent='Итого '+sum+' ₽';
+   order=[...text,el('amount').textContent].join('\n');
+ }
+ el('basketOpen').onclick=()=>el('basket').showModal();
+ el('closeCart').onclick=()=>el('basket').close();
+ el('copyOrder').onclick=async()=>{
+   try{await navigator.clipboard.writeText(order);el('copyOrder').textContent='Заказ скопирован'}
+   catch{const field=el('manual');field.hidden=false;field.value=order;field.select()}
+ };
+ render();
+})();
+</script>
 </body>
 </html>
