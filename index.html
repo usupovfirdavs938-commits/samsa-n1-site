@@ -38,6 +38,8 @@ header .wrap{padding-block:28px 22px;display:flex;flex-direction:column;gap:14px
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:12px 20px;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 .btn:focus-visible,.tabs a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.contact-details{display:grid;gap:4px}
+.pickup-address{color:var(--gold);font-size:1rem}
 .phone{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.02em;user-select:all}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(13,11,8,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
@@ -131,7 +133,10 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     <div class="call">
       <button class="btn ghost" id="installApp" hidden>Установить приложение</button>
       <a class="btn" href="tel:+79991621065">Позвонить</a>
-      <span class="phone" id="phone">8 999 162 10 65</span>
+      <div class="contact-details">
+        <span class="phone" id="phone">8 999 162 10 65</span>
+        <span class="pickup-address">Фатиха Амирхана 48 к3</span>
+      </div>
       <button class="btn ghost" id="copy" type="button">Скопировать номер</button>
     </div>
   </div>
