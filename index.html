@@ -38,7 +38,12 @@ header .wrap{padding-block:28px 22px;display:flex;flex-direction:column;gap:14px
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:12px 20px;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 .btn:focus-visible,.tabs a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.contact-details{display:grid;gap:4px}
+.branches{display:grid;width:100%;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.branch{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.branch .btn{font-size:.875rem;padding:12px 10px;justify-content:center;flex:auto}
+.branch a{order:1}
+.branch button{order:2}
+.contact-details{width:100%;display:grid;gap:4px}
 .pickup-address{color:var(--gold);font-size:1rem}
 .phone{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.02em;user-select:all}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(13,11,8,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -132,12 +137,24 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     <p hidden id="offline" role="status">Без интернета доступно сохранённое меню. Цены уточните по телефону.</p>
     <div class="call">
       <button class="btn ghost" id="installApp" hidden>Установить приложение</button>
-      <a class="btn" href="tel:+79991621065">Позвонить</a>
+      <div class="branches">
+      <div class="branch">
       <div class="contact-details">
         <span class="phone" id="phone">8 999 162 10 65</span>
         <span class="pickup-address">Фатиха Амирхана 48 к3</span>
       </div>
-      <button class="btn ghost" id="copy" type="button">Скопировать номер</button>
+      <button class="btn ghost" type="button">Скопировать номер</button>
+        <a class="btn" href="tel:+79991621065">Позвонить</a>
+      </div>
+      <div class="branch">
+        <div class="contact-details">
+          <span class="phone">+7 999 162 10 62</span>
+          <span class="pickup-address">улица Мусина, 29/2</span>
+        </div>
+        <button class="btn ghost" type="button">Скопировать номер</button>
+        <a class="btn" href="tel:+79991621062">Позвонить</a>
+      </div>
+      </div>
     </div>
   </div>
 </header>
@@ -306,7 +323,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 <footer>
   <div class="wrap">
     <span><strong>Самса №1</strong> · халяль · ежедневно 7:00–20:00</span>
-    <span>Заказ по телефону 8 999 162 10 65, только самовывоз. Упаковка с собой +20 ₽.</span>
+    <span>Заказ по телефону 8 999 162 10 65 или +7 999 162 10 62, только самовывоз. Упаковка с собой +20 ₽.</span>
   </div>
 </footer>
 
@@ -345,13 +362,23 @@ document.querySelectorAll('section .grid').forEach(row=>{
 });
 
 (function(){
-  var btn=document.getElementById('copy'),toast=document.getElementById('toast');
+  var toast=document.getElementById('toast');
   function show(t){toast.textContent=t;toast.hidden=false;clearTimeout(show.t);show.t=setTimeout(function(){toast.hidden=true},1800)}
-  function selectPhone(){var r=document.createRange();r.selectNodeContents(document.getElementById('phone'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
-  btn.addEventListener('click',function(){
-    var num='89991621065';
-    try{navigator.clipboard.writeText(num).then(function(){show('Номер скопирован')},function(){selectPhone();show('Номер выделен, скопируйте его')})}
-    catch(e){selectPhone();show('Номер выделен, скопируйте его')}
+  document.querySelectorAll('.branch button').forEach(button=>{
+    const phone=button.parentElement.querySelector('.phone');
+    button.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(phone.textContent.replace(/\s/g,''));
+        show('Номер скопирован');
+      }catch{
+        const range=document.createRange();
+        range.selectNodeContents(phone);
+        const selection=getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        show('Номер выделен, скопируйте его');
+      }
+    };
   });
   var links=[].slice.call(document.querySelectorAll('.tabs a'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
@@ -437,7 +464,8 @@ document.querySelectorAll('section .grid').forEach(row=>{
 <div id="checkout">
 <strong id="amount" aria-live="polite"></strong>
 <p>Самовывоз. Упаковка добавляется отдельно в разделе «Гарниры». Для подтверждения заказа позвоните в кафе.</p>
-<a class="btn" href="tel:+79991621065">Позвонить в кафе</a>
+<a class="btn" href="tel:+79991621065">Позвонить · Амирхана 48 к3</a>
+<a class="btn" href="tel:+79991621062">Позвонить · Мусина 29/2</a>
 <button class="btn ghost" id="copyOrder">Скопировать заказ</button>
 <textarea id="manual" hidden readonly aria-label="Текст заказа"></textarea>
 </div>
