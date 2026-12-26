@@ -114,6 +114,16 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 #amount,.item b{color:var(--gold)}
 #manual{width:100%;height:120px}
 .toast{bottom:90px}
+#installApp{justify-content:center;min-height:48px}
+@media(max-width:600px){#installApp{width:100%}}
+#installHelp{max-height:88vh;overflow:auto}
+#installHelp ol{padding-left:22px}
+#installHelp li{margin:14px 0;padding-left:4px}
+#installHelp li::marker,#installHelp svg{color:var(--gold);font-weight:bold}
+#installHelp svg{vertical-align:middle}
+#installHelp .btn{width:100%;justify-content:center;margin-top:8px}
+#installHelp [hidden]{display:none}
+#installHelp input{width:100%;padding:10px;font-size:16px}
 #installApp[hidden]{display:none}
 #installHelp{width:min(92%,420px);border:1px solid var(--gold);border-radius:20px;background:var(--surface);color:var(--fg);padding:22px;line-height:1.55}
 #installHelp::backdrop{background:#000b}
@@ -139,7 +149,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     </ul>
     <p hidden id="offline" role="status">Без интернета доступно сохранённое меню. Цены уточните по телефону.</p>
     <div class="call">
-      <button class="btn ghost" id="installApp" hidden>Установить приложение</button>
+      <button class="btn" id="installApp" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Установить приложение</span></button>
       <div class="branches">
       <div class="branch">
       <div class="contact-details">
@@ -581,29 +591,68 @@ document.querySelectorAll('section .grid').forEach(row=>{
 </script>
 <dialog id="installHelp" aria-labelledby="how">
 <h2 id="how">Самса №1</h2>
-<p><b>iPhone и iPad</b><br>Откройте сайт в Safari, нажмите «Поделиться» и выберите «На экран Домой». Затем нажмите «Добавить».</p>
-<p><b>Android</b><br>Откройте сайт в Chrome, нажмите ⋮ и выберите «Добавить на главный экран» → «Установить».</p>
-<p><b>Компьютер</b><br>В Chrome или Edge нажмите значок установки в адресной строке, если он доступен.</p>
+<div id="iosSteps" hidden>
+<ol>
+<li>Откройте эту страницу в <b>Safari</b>. Если вы в мессенджере, скопируйте ссылку ниже и вставьте её в Safari.</li>
+<li>Нажмите <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V2m-4 4 4-4 4 4M8 9H4v13h16V9h-4"/></svg> <b>«Поделиться»</b>. Если кнопки нет, откройте меню «…».</li>
+<li>Прокрутите список и выберите <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM12 7v10M7 12h10"/></svg> <b>«На экран „Домой“»</b>. Если пункта нет, проверьте «Изменить действия».</li>
+<li>Включите «Открывать как веб-приложение», если есть такой переключатель, и нажмите <b>«Добавить»</b>.</li>
+</ol></div>
+<div id="androidSteps" hidden>
+<ol><li>Откройте сайт в <b>Chrome</b> на Android.</li>
+<li>Нажмите <b>⋮</b> и выберите «Добавить на главный экран» или «Установить приложение».</li>
+<li>Подтвердите установку. Если доступен только ярлык, выберите «Создать ярлык».</li></ol></div>
+<p id="desktopSteps" hidden>Откройте сайт в Chrome или Edge. Нажмите значок установки в адресной строке, если он доступен.</p>
+<button class="btn" id="readyInstall" hidden>Установить сейчас</button>
+<button class="btn ghost" id="copySite">Скопировать ссылку</button>
+<input id="siteURL" readonly hidden aria-label="Ссылка на меню">
 <form method="dialog"><button class="btn">Понятно</button></form>
 </dialog>
 <script>
 (()=>{
  const install=document.getElementById('installApp');
- const display=matchMedia('(display-mode: standalone)');
+ const help=document.getElementById('installHelp');
+ const ready=document.getElementById('readyInstall');
+ const ua=navigator.userAgent;
+ const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const ios=ipad||/iPhone|iPod/.test(ua);
+ const android=!ios&&/Android/i.test(ua);
+ const platform=ios?(ipad?'iPad':'iPhone'):android?'Android':'';
+ const label=platform?'Установить на '+platform:'Установить приложение';
+ install.querySelector('span').textContent=label;
+ document.getElementById('how').textContent=platform?'Самса №1 на '+platform:'Самса №1';
+ document.getElementById(ios?'iosSteps':android?'androidSteps':'desktopSteps').hidden=false;
+ const copy=document.getElementById('copySite');
+ const url=document.getElementById('siteURL');
+ url.value=new URL('./',location.href).href;
+ copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(url.value);copy.textContent='Ссылка скопирована'}
+   catch{url.hidden=false;url.focus();url.select()}
+ };
  let promptEvent;
- install.hidden=display.matches||!!navigator.standalone;
+ install.hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
  window.addEventListener('beforeinstallprompt',event=>{
    event.preventDefault();
    promptEvent=event;
+   ready.hidden=false;
  });
- window.addEventListener('appinstalled',()=>{install.hidden=true;promptEvent=null});
- install.onclick=async()=>{
+ window.addEventListener('appinstalled',()=>{
+   install.hidden=true;
+   promptEvent=null;
+   if(help.open)help.close();
+ });
+ install.onclick=ready.onclick=async()=>{
    if(promptEvent){
      const event=promptEvent;
      promptEvent=null;
+     ready.hidden=true;
+     if(help.open)help.close();
      try{await event.prompt();return}catch{}
    }
-   document.getElementById('installHelp').showModal();
+   copy.textContent='Скопировать ссылку';
+   url.hidden=true;
+   if(help.showModal)help.showModal();
+   else alert(help.innerText||document.getElementById(ios?'iosSteps':android?'androidSteps':'desktopSteps').textContent);
  };
  function status(){document.getElementById('offline').hidden=navigator.onLine}
  status();
