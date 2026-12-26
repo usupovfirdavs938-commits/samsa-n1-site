@@ -124,6 +124,9 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 #installHelp .btn{width:100%;justify-content:center;margin-top:8px}
 #installHelp [hidden]{display:none}
 #installHelp input{width:100%;padding:10px;font-size:16px}
+#installApp .ios-icon,#installApp.ios > svg:first-child{display:none}
+#installApp.ios .ios-icon{display:block;flex:none;background:var(--bg);color:var(--gold);border-radius:9px;padding:4px;box-sizing:content-box}
+#installApp.ios{padding:8px 14px;gap:10px}
 #installApp[hidden]{display:none}
 #installHelp{width:min(92%,420px);border:1px solid var(--gold);border-radius:20px;background:var(--surface);color:var(--fg);padding:22px;line-height:1.55}
 #installHelp::backdrop{background:#000b}
@@ -149,7 +152,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     </ul>
     <p hidden id="offline" role="status">Без интернета доступно сохранённое меню. Цены уточните по телефону.</p>
     <div class="call">
-      <button class="btn" id="installApp" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Установить приложение</span></button>
+      <button class="btn" id="installApp" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><svg class="ios-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="1.5" width="14" height="23" rx="3.5"/><path d="M11 4h4M13 8v9m-4-4 4 4 4-4M11 21.5h4"/></svg><span>Установить приложение</span></button>
       <div class="branches">
       <div class="branch">
       <div class="contact-details">
@@ -616,6 +619,7 @@ document.querySelectorAll('section .grid').forEach(row=>{
  const ua=navigator.userAgent;
  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  const ios=ipad||/iPhone|iPod/.test(ua);
+ install.classList.toggle("ios",ios);
  const android=!ios&&/Android/i.test(ua);
  const platform=ios?(ipad?'iPad':'iPhone'):android?'Android':'';
  const label=platform?'Установить на '+platform:'Установить приложение';
