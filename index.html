@@ -43,6 +43,9 @@ header .wrap{padding-block:28px 22px;display:flex;flex-direction:column;gap:14px
 .branch .btn{font-size:.875rem;padding:12px 10px;justify-content:center;flex:auto}
 .branch a{order:1}
 .branch button{order:2}
+.phone-hours{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.phone-hours .phone{font-size:clamp(1rem,4.6vw,1.125rem);white-space:nowrap}
+.hours-badge{font-size:.8rem;font-weight:700;color:var(--bg);background:var(--gold);padding:4px 7px;border-radius:20px}
 .contact-details{width:100%;display:grid;gap:4px}
 .pickup-address{color:var(--gold);font-size:1rem}
 .phone{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.02em;user-select:all}
@@ -130,7 +133,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     </div>
     <p class="tag">Самса из тандыра, плов, лагман, шурпа, шашлык, салаты, пахлава и чай. Звоните, заказывайте и забирайте горячим.</p>
     <ul class="facts">
-      <li><b>Часы работы</b><span>Ежедневно 7:00–20:00</span></li>
+      <li><b>Часы работы</b><span>На Мусина круглосуточно<br>Остальные точки 7:00–20:00</span></li>
       <li><b>Заказ</b><span>Только самовывоз</span></li>
       <li><b>Упаковка с собой</b><span>+20 ₽</span></li>
     </ul>
@@ -148,7 +151,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
       </div>
       <div class="branch">
         <div class="contact-details">
-          <span class="phone">+7 999 162 10 62</span>
+          <div class="phone-hours"><span class="phone">+7 999 162 10 62</span><span class="hours-badge">Круглосуточно</span></div>
           <span class="pickup-address">улица Мусина, 29/2</span>
         </div>
         <button class="btn ghost" type="button">Скопировать номер</button>
@@ -330,7 +333,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 
 <footer>
   <div class="wrap">
-    <span><strong>Самса №1</strong> · халяль · ежедневно 7:00–20:00</span>
+    <span><strong>Самса №1</strong> · халяль · Мусина, 29/2 — круглосуточно · остальные точки ежедневно 7:00–20:00</span>
     <span>Заказ по телефону 8 999 162 10 65, +7 999 162 10 62 или +7 999 162 10 15, только самовывоз. Упаковка с собой +20 ₽.</span>
   </div>
 </footer>
