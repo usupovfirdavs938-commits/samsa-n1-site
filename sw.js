@@ -9,7 +9,7 @@ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||!req.url.startsWith(home))return;
- const path=req.url.slice(home.length).split('?')[0];
+ const path=req.url.slice(home.length).split(/[?#]/)[0];
  const page=req.mode==='navigate'&&(path===''||path==='index.html');
  if(!page&&path!=='app.webmanifest'&&!/^menu\/[\w-]+\.json$/.test(path))return;
  event.respondWith((async()=>{
