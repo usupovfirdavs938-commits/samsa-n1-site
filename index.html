@@ -55,7 +55,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 .tabs a{flex:none;font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--fg);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .tabs a.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
 main .wrap{padding-block:8px 40px;display:flex;flex-direction:column;gap:36px}
-section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
+main,section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2rem);margin:24px 0 14px;display:flex;align-items:baseline;gap:12px;text-wrap:balance}
 h2 small{font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
@@ -173,7 +173,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 
 <nav class="tabs" aria-label="Категории меню">
   <div class="wrap">
-    <a href="#vypechka" class="on">Выпечка</a>
+    <a href="#all" class="on">Все</a>
+    <a href="#vypechka">Выпечка</a>
     <a href="#pervye">Первые блюда</a>
     <a href="#vtorye">Вторые блюда</a>
     <a href="#shashlyk">Шашлык и стейки</a>
@@ -186,7 +187,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   </div>
 </nav>
 
-<main>
+<main id="all">
   <div class="wrap">
     <section id="vypechka">
       <h2>Выпечка <small>из тандыра</small></h2>
@@ -368,24 +369,25 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   const sections=Array.from(document.querySelectorAll('main section'));
   sections.forEach(section=>strip.append(strip.querySelector('a[href="#'+section.id+'"]')));
   const links=Array.from(strip.querySelectorAll('a'));
-  let active=-1;
-  function highlight(){
-    const top=strip.getBoundingClientRect().bottom+36;
-    let next=0;
-    sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=top)next=i});
-    if(next===active)return;
-    active=next;
-    links.forEach((link,i)=>{
-      link.classList.toggle('on',i===active);
-      if(i===active)link.setAttribute('aria-current','location');
+  function filterMenu(){
+    const active=links.find(link=>link.hash===location.hash)||links[0];
+    sections.forEach(section=>section.hidden=active!==links[0]&&active.hash!=='#'+section.id);
+    links.forEach(link=>{
+      link.classList.toggle('on',link===active);
+      if(link===active)link.setAttribute('aria-current','true');
       else link.removeAttribute('aria-current');
     });
-    const link=links[active];
-    strip.scrollLeft+=link.getBoundingClientRect().left-strip.getBoundingClientRect().left+(link.offsetWidth-strip.clientWidth)/2;
+    strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left+(active.offsetWidth-strip.clientWidth)/2;
   }
-  window.addEventListener('scroll',highlight,{passive:true});
-  window.addEventListener('resize',highlight);
-  highlight();
+  links.forEach(link=>link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+    filterMenu();
+    document.querySelector('main').scrollIntoView({behavior:'instant'});
+  }));
+  window.addEventListener('hashchange',filterMenu);
+  filterMenu();
   const batches=new Map();
   async function loadPhotos(img){
     const section=img.closest('section');
