@@ -213,7 +213,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
         <figure class="card"><img decoding="async" alt="Лагман по-уйгурски, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман по-уйгурски</span><span class="p">350 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Лагман жареный, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман жареный</span><span class="p">350 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Лагман домашний, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман домашний</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Манты, 3–5 штук, 250–375 ₽" loading="lazy"><figcaption><span class="n">Манты (3–5 шт)</span><span class="p">250–375 ₽</span></figcaption></figure>
+        <figure class="card notranslate" translate="no"><img decoding="async" alt="Манты 3 штуки — 250 ₽, манты 5 штук — 375 ₽" loading="lazy"><figcaption><span class="n">Манты</span><span class="p">250 / 375 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Куриная отбивная, 350 ₽" loading="lazy"><figcaption><span class="n">Куриная отбивная</span><span class="p">350 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Пельмени с овощами, 300 ₽" loading="lazy"><figcaption><span class="n">Пельмени с овощами</span><span class="p">300 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Острое мясо, 500 ₽" loading="lazy"><figcaption><span class="n">Острое мясо</span><span class="p">500 ₽</span></figcaption></figure>
@@ -443,7 +443,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
  const key='samsa-n1-site:cart:v1';
  const variants={
   'Лепёшка (целая / половина)':['Лепёшка целая','Половина лепёшки'],
-  'Манты (3–5 шт)':['Манты 3 шт','Манты 5 шт'],
+  'Манты':['Манты 3 штуки','Манты 5 штук'],
   'Соус красный / халапеньо / чесночный':['Соус красный','Халапеньо','Соус чесночный'],
   'Чайник чая, чёрный / зелёный 1 л':['Чай чёрный 1 л','Чай зелёный 1 л'],
   'Айран / компот 0,33 л':['Айран 0,33 л','Компот 0,33 л'],
@@ -468,7 +468,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
      catalog.set(n,price);
      const cola=n.startsWith('RC Cola ');
      const option=new Option(n+' · '+price+(cola?' руб.':' ₽'),n);
-     if(cola){
+     if(cola||name==='Манты'){
        select.translate=false;
        option.translate=false;
        select.classList.add('notranslate');
@@ -486,8 +486,10 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
    select.onchange=refresh;controls.push(refresh);box.append(add);
  });
  try{
-   for(const [name,q] of JSON.parse(localStorage.getItem(key)||'[]'))
+   for(const [savedName,q] of JSON.parse(localStorage.getItem(key)||'[]')){
+     const name=savedName==='Манты 3 шт'?'Манты 3 штуки':savedName==='Манты 5 шт'?'Манты 5 штук':savedName;
      if(catalog.has(name)&&Number.isSafeInteger(q)&&q>0&&q<=999)cart.set(name,q);
+   }
  }catch{}
  function change(name,delta){
    const q=(cart.get(name)||0)+delta;
@@ -513,6 +515,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
      row.className='item';
      row.innerHTML='<strong></strong><div class="between"><div class="step"></div><b></b></div>';
      row.firstChild.textContent=name;
+     if(name.startsWith('Манты ')){row.translate=false;row.classList.add('notranslate')}
      row.querySelector('b').textContent=cost+' ₽';
      const step=row.querySelector('.step');
      for(const d of [-1,1]){
