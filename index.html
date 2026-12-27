@@ -58,17 +58,9 @@ main .wrap{padding-block:8px 40px;display:flex;flex-direction:column;gap:36px}
 section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2rem);margin:24px 0 14px;display:flex;align-items:baseline;gap:12px;text-wrap:balance}
 h2 small{font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--muted)}
-.grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,350px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--gold) var(--surface)}
-.grid>*{scroll-snap-align:start;min-width:0}
-@media(min-width:720px){.grid{grid-auto-columns:calc((100% - 16px)/2)}}
-@media(min-width:1000px){.grid{grid-auto-columns:calc((100% - 32px)/3)}}
-@media(prefers-reduced-motion:no-preference){.grid{scroll-behavior:smooth}}
-.dish-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:24px 0 14px}
-.dish-heading h2{margin:0;flex-wrap:wrap;gap:4px 10px}
-.dish-nav{white-space:nowrap}
-.dish-nav button{width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--gold);border:1px solid currentColor;font-size:22px;cursor:pointer}
-.dish-nav button+button{margin-left:6px}
-.dish-nav button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.grid>*{min-width:0}
+h2{flex-wrap:wrap}
 .card{margin:0;border-radius:10px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
 .card img{display:block;width:100%;height:auto;aspect-ratio:1670/942;object-fit:contain;background:#000}
 .card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px}
@@ -89,11 +81,7 @@ footer strong{color:var(--fg)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:8px;z-index:20}
 
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-main section[hidden]{display:none}
-.category-strip{display:flex;align-items:center;max-width:1180px;margin:auto}
-.category-strip .wrap{min-width:0;flex:1}
-.category-strip button{flex:none;background:transparent;border:0;color:var(--gold);width:40px;height:46px;font-size:26px;cursor:pointer}
-.category-strip button:disabled{opacity:.3;cursor:default}
+
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .buy{margin:auto 12px 12px;display:grid;gap:8px}
 .buy select{min-width:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--fg);font:inherit}
@@ -356,36 +344,6 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 <div class="toast" id="toast" hidden>Номер скопирован</div>
 
 <script>
-document.querySelectorAll('section .grid').forEach(row=>{
-  const title=row.closest('section').querySelector('h2');
-  const bar=document.createElement('div'), nav=document.createElement('div');
-  bar.className='dish-heading';
-  nav.className='dish-nav';
-  title.before(bar);
-  bar.append(title,nav);
-  row.setAttribute('role','region');
-  row.setAttribute('aria-label',title.textContent);
-  function arrow(dir,label){
-    const button=document.createElement('button');
-    button.type='button';
-    button.textContent=dir<0?'←':'→';
-    button.setAttribute('aria-label',label+' — '+title.textContent);
-    button.onclick=()=>row.scrollBy({left:dir*(row.children[1].offsetLeft-row.children[0].offsetLeft)});
-    nav.append(button);
-    return button;
-  }
-  const prev=arrow(-1,'Назад'), next=arrow(1,'Вперёд');
-  function sync(){
-    const limit=row.scrollWidth-row.clientWidth;
-    nav.hidden=limit<=1;
-    row.tabIndex=nav.hidden?-1:0;
-    prev.disabled=row.scrollLeft<=1;
-    next.disabled=row.scrollLeft>=limit-1;
-  }
-  row.addEventListener('scroll',sync,{passive:true});
-  window.addEventListener('resize',sync);
-  sync();
-});
 
 (function(){
   var toast=document.getElementById('toast');
@@ -406,26 +364,28 @@ document.querySelectorAll('section .grid').forEach(row=>{
       }
     };
   });
-  var links=[].slice.call(document.querySelectorAll('.tabs a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  const strip=links[0].parentElement;
-  const frame=document.createElement('div');
-  frame.className='category-strip';
-  strip.before(frame);
-  frame.append(strip);
-  let current=0;
-  function control(direction,label){
-    const button=document.createElement('button');
-    button.type='button';
-    button.textContent=direction<0?'‹':'›';
-    button.setAttribute('aria-label',label);
-    button.onclick=()=>links[current+direction].click();
-    if(direction<0)frame.prepend(button);
-    else frame.append(button);
-    return button;
+  const strip=document.querySelector('.tabs .wrap');
+  const sections=Array.from(document.querySelectorAll('main section'));
+  sections.forEach(section=>strip.append(strip.querySelector('a[href="#'+section.id+'"]')));
+  const links=Array.from(strip.querySelectorAll('a'));
+  let active=-1;
+  function highlight(){
+    const top=strip.getBoundingClientRect().bottom+36;
+    let next=0;
+    sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=top)next=i});
+    if(next===active)return;
+    active=next;
+    links.forEach((link,i)=>{
+      link.classList.toggle('on',i===active);
+      if(i===active)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    const link=links[active];
+    strip.scrollLeft+=link.getBoundingClientRect().left-strip.getBoundingClientRect().left+(link.offsetWidth-strip.clientWidth)/2;
   }
-  const back=control(-1,'Предыдущая категория');
-  const forward=control(1,'Следующая категория');
+  window.addEventListener('scroll',highlight,{passive:true});
+  window.addEventListener('resize',highlight);
+  highlight();
   const batches=new Map();
   async function loadPhotos(img){
     const section=img.closest('section');
@@ -450,36 +410,15 @@ document.querySelectorAll('section .grid').forEach(row=>{
   const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting)loadPhotos(entry.target);
   },{rootMargin:'300px'}) : null;
-  function selectCategory(){
-    current=Math.max(0,links.findIndex(link=>link.hash===location.hash));
-    secs.forEach((section,i)=>{
-      section.hidden=i!==current;
-      links[i].classList.toggle('on',i===current);
-      if(i===current)links[i].setAttribute('aria-current','true');
-      else links[i].removeAttribute('aria-current');
-    });
-    back.disabled=current===0;
-    forward.disabled=current===links.length-1;
-    const active=links[current];
-    strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left+(active.offsetWidth-strip.clientWidth)/2;
+  function watchPhotos(){
     if(observer)observer.disconnect();
-    const images=secs[current].querySelectorAll('img');
-    images.forEach((img,i)=>{
-      if(img.hasAttribute('src'))return;
-      if(!observer||i===0)loadPhotos(img);
+    document.querySelectorAll('main section img:not([src])').forEach(img=>{
       if(observer)observer.observe(img);
+      else loadPhotos(img);
     });
-    window.dispatchEvent(new Event('resize'));
   }
-  links.forEach(link=>link.addEventListener('click',event=>{
-    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
-    selectCategory();
-  }));
-  window.addEventListener('hashchange',selectCategory);
-  window.addEventListener('online',selectCategory);
-  selectCategory();
+  window.addEventListener('online',watchPhotos);
+  watchPhotos();
 })();
 </script>
 
