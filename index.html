@@ -120,6 +120,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 #installHelp::backdrop{background:#000b}
 #installHelp h2{margin:0;color:var(--gold)}
 #offline{color:var(--gold)}
+#sousy .plist li{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+@media(max-width:420px){#sousy .plist button{grid-column:1/-1;justify-content:center}}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -314,9 +316,12 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 
     <section id="sousy">
       <h2>Соусы и добавки</h2>
-      <div class="grid">
-        <figure class="card"><img decoding="async" alt="Соус красный 30 ₽, халапеньо 50 ₽, соус чесночный 50 ₽" loading="lazy"><figcaption><span class="n">Соус красный / халапеньо / чесночный</span><span class="p">30 / 50 / 50 ₽</span></figcaption></figure>
-      </div>
+      <ul class="plist">
+        <li><span>Соус красный</span><b>30 ₽</b></li>
+        <li><span>Соус чесночный</span><b>50 ₽</b></li>
+        <li><span>Халапеньо</span><b>50 ₽</b></li>
+        <li><span>Соус сырный</span><b>50 ₽</b></li>
+      </ul>
     </section>
 
     <section id="deserty">
@@ -444,7 +449,6 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
  const variants={
   'Лепёшка (целая / половина)':['Лепёшка целая','Половина лепёшки'],
   'Манты':['Манты 3 штуки','Манты 5 штук'],
-  'Соус красный / халапеньо / чесночный':['Соус красный','Халапеньо','Соус чесночный'],
   'Чайник чая, чёрный / зелёный 1 л':['Чай чёрный 1 л','Чай зелёный 1 л'],
   'Айран / компот 0,33 л':['Айран 0,33 л','Компот 0,33 л'],
   'Лимонад Flavis 0,5 / 1,25 л':['Flavis 0,5 л','Flavis 1,25 л'],
