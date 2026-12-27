@@ -257,6 +257,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     <section id="salaty">
       <h2>Салаты</h2>
       <div class="grid">
+        <figure class="card"><img data-photo-file="kuritsa-shuba-v1" decoding="async" alt="Курица под шубой, 170 ₽" loading="lazy"><figcaption><span class="n">Курица под шубой<span class="new">Новинка</span></span><span class="p">170 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Цезарь с курицей, 200 ₽" loading="lazy"><figcaption><span class="n">Цезарь с курицей</span><span class="p">200 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Греческий, 170 ₽" loading="lazy"><figcaption><span class="n">Греческий</span><span class="p">170 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Тайский, 230 ₽" loading="lazy"><figcaption><span class="n">Тайский</span><span class="p">230 ₽</span></figcaption></figure>
@@ -427,9 +428,9 @@ document.querySelectorAll('section .grid').forEach(row=>{
   const batches=new Map();
   async function loadPhotos(img){
     const section=img.closest('section');
-    const photos=Array.from(section.querySelectorAll('img'));
+    const photos=img.dataset.photoFile?[img]:Array.from(section.querySelectorAll('img:not([data-photo-file])'));
     const index=Math.floor(photos.indexOf(img)/5);
-    const url='menu/'+section.id+'-v1-'+index+'.json';
+    const url='menu/'+(img.dataset.photoFile||section.id+'-v1-'+index)+'.json';
     if(batches.has(url))return;
     batches.set(url,true);
     const group=photos.slice(index*5,index*5+5);
