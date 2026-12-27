@@ -465,7 +465,16 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
    select.setAttribute('aria-label',name);
    names.forEach((n,i)=>{
      const price=prices[i]??prices[0];
-     catalog.set(n,price);select.add(new Option(n+' · '+price+' ₽',n));
+     catalog.set(n,price);
+     const cola=n.startsWith('RC Cola ');
+     const option=new Option(n+' · '+price+(cola?' руб.':' ₽'),n);
+     if(cola){
+       select.translate=false;
+       option.translate=false;
+       select.classList.add('notranslate');
+       option.classList.add('notranslate');
+     }
+     select.add(option);
    });
    if(names.length>1)box.append(select);
    const add=button('',()=>change(select.value,1));
