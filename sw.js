@@ -18,9 +18,9 @@ self.addEventListener('fetch',event=>{
    const saved=await cache.match(key);
    if(saved&&path.startsWith('menu/'))return saved;
    try{
-     const response=await fetch(req);
+     const response=await fetch(req,page?{cache:'no-cache'}:{});
      if(response.ok)await cache.put(key,response.clone()).catch(()=>{});
-     return response.status>=500&&saved?saved:response;
+     return saved&&(response.status>=500||response.status===404)?saved:response;
    }catch(error){if(saved)return saved;throw error}
  })());
 });
