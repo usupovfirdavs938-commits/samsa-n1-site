@@ -58,6 +58,10 @@ main .wrap{padding-block:8px 40px;display:flex;flex-direction:column;gap:36px}
 main,section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2rem);margin:24px 0 14px;display:flex;align-items:baseline;gap:12px;text-wrap:balance}
 h2 small{font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--muted)}
+.cake-order{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:var(--surface);padding:16px;border:1px solid #604b12;border-radius:12px;margin-bottom:16px}
+.cake-order small{display:block;color:var(--muted);font-size:.94rem;margin-top:5px}
+.cake-order .btn{justify-content:center;text-align:center}
+@media(max-width:640px){.cake-order .btn{width:100%}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .grid>*{min-width:0}
 h2{flex-wrap:wrap}
@@ -331,6 +335,12 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 
     <section id="deserty">
       <h2>Десерты</h2>
+      <div class="cake-order">
+        <div id="cake-details"><strong>Целые торты на заказ</strong>
+          <small>Заказ и самовывоз только на Фатиха Амирхана, 48 к3<br>С 7:00 до 20:00 · 8 999 162-10-65</small>
+        </div>
+        <a class="btn" href="tel:+79991621065" aria-describedby="cake-details"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.54 3.6.54a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.18 2.5.54 3.6a1 1 0 0 1-.24 1Z"/></svg>Заказать целый торт</a>
+      </div>
       <div class="grid">
         <figure class="card"><div class="photo"><img decoding="async" alt="Десерты, кусочек торта, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:79.5%;top:47%;width:33%;height:25%"></i></div><figcaption><span class="n">Торты (кусочек на выбор)</span><span class="p">170 ₽</span></figcaption></figure>
         <figure class="card"><div class="photo"><img decoding="async" alt="Трайфл «Кайфл», 250 ₽, новинка" loading="lazy"><i aria-hidden="true" style="left:67.5%;top:56%;width:42.5%;height:23%"></i></div><figcaption><span class="n">Трайфл «Кайфл»<span class="new">Новинка</span></span><span class="p">250 ₽</span></figcaption></figure>
