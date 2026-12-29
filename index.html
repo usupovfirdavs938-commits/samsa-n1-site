@@ -67,7 +67,12 @@ h2{flex-wrap:wrap}
 .card .n{font-weight:600;min-width:0}
 .card .p{font-family:var(--display);font-weight:700;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
 .new{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d0b08;background:#5fc27a;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
-.card.tall img{aspect-ratio:2/3}
+.photo{position:relative;background:#000}
+.card .photo img{aspect-ratio:auto 620/349}
+.tall .photo img{aspect-ratio:auto 2/3}
+.photo i{position:absolute;transform:translate(-50%,-50%);border-radius:24% / 50%;background:#060504;box-shadow:0 0 3px 2px #060504;pointer-events:none}
+.photo i::after{content:"";position:absolute;inset:19% 12%;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath fill='%23daaa50' d='M0 12L43 11L47 12L43 13ZM120 12L77 11L73 12L77 13ZM60 2L64 9L71 12L64 15L60 22L56 15L49 12L56 9Z'/%3E%3C/svg%3E")}
+.tall .photo i{border-radius:12px}
 .new.sale{background:#e0412f;color:#fff}
 .garn{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
 .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:420px}
@@ -193,41 +198,41 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     <section id="pervye">
       <h2>Первые блюда</h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Шурпа с говядиной, 300 ₽" loading="lazy"><figcaption><span class="n">Шурпа с говядиной</span><span class="p">300 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Шурпа с бараниной, 330 ₽" loading="lazy"><figcaption><span class="n">Шурпа с бараниной</span><span class="p">330 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Куза шурпа с бараниной, 380 ₽" loading="lazy"><figcaption><span class="n">Куза шурпа с бараниной</span><span class="p">380 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Мастава, 300 ₽" loading="lazy"><figcaption><span class="n">Мастава</span><span class="p">300 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Куча чавари, 300 ₽" loading="lazy"><figcaption><span class="n">Куча чавари</span><span class="p">300 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Борщ, 300 ₽" loading="lazy"><figcaption><span class="n">Борщ</span><span class="p">300 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Солянка, 300 ₽" loading="lazy"><figcaption><span class="n">Солянка</span><span class="p">300 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Пельмени с бульоном, 300 ₽" loading="lazy"><figcaption><span class="n">Пельмени с бульоном</span><span class="p">300 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Суп лапша по-татарски, 250 ₽" loading="lazy"><figcaption><span class="n">Суп лапша по-татарски</span><span class="p">250 ₽</span></figcaption></figure>
-        <figure class="card"><img data-vtorye-index="6" decoding="async" alt="Лагман домашний, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман домашний</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img data-vtorye-index="9" decoding="async" alt="Пельмени с овощами, 300 ₽" loading="lazy"><figcaption><span class="n">Пельмени с овощами</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шурпа с говядиной, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:24%;top:76%;width:39%;height:24%"></i></div><figcaption><span class="n">Шурпа с говядиной</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шурпа с бараниной, 330 ₽" loading="lazy"><i aria-hidden="true" style="left:23.5%;top:76%;width:39.5%;height:24%"></i></div><figcaption><span class="n">Шурпа с бараниной</span><span class="p">330 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Куза шурпа с бараниной, 380 ₽" loading="lazy"><i aria-hidden="true" style="left:23.5%;top:76%;width:39.5%;height:24%"></i></div><figcaption><span class="n">Куза шурпа с бараниной</span><span class="p">380 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Мастава, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:73.5%;top:73%;width:42.5%;height:25%"></i></div><figcaption><span class="n">Мастава</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Куча чавари, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:23.5%;top:76%;width:39%;height:24%"></i></div><figcaption><span class="n">Куча чавари</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Борщ, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:24%;top:76%;width:39%;height:24%"></i></div><figcaption><span class="n">Борщ</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Солянка, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:74%;top:76%;width:44%;height:25%"></i></div><figcaption><span class="n">Солянка</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Пельмени с бульоном, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:23.5%;top:76%;width:40%;height:24%"></i></div><figcaption><span class="n">Пельмени с бульоном</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Суп лапша по-татарски, 250 ₽" loading="lazy"><i aria-hidden="true" style="left:73%;top:76%;width:42%;height:25%"></i></div><figcaption><span class="n">Суп лапша по-татарски</span><span class="p">250 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img data-vtorye-index="6" decoding="async" alt="Лагман домашний, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:74%;width:39%;height:24%"></i></div><figcaption><span class="n">Лагман домашний</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img data-vtorye-index="9" decoding="async" alt="Пельмени с овощами, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:24%;top:77%;width:39%;height:24%"></i></div><figcaption><span class="n">Пельмени с овощами</span><span class="p">300 ₽</span></figcaption></figure>
       </div>
     </section>
 
     <section id="vtorye">
       <h2>Вторые блюда</h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Плов комбо, 500 ₽, акция" loading="lazy"><figcaption><span class="n">Плов комбо<span class="new sale">Акция</span></span><span class="p">500 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Плов, 400 ₽" loading="lazy"><figcaption><span class="n">Плов</span><span class="p">400 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Казан кебаб, 450 ₽" loading="lazy"><figcaption><span class="n">Казан кебаб</span><span class="p">450 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Курутоб, 450 ₽" loading="lazy"><figcaption><span class="n">Курутоб</span><span class="p">450 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Лагман по-уйгурски, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман по-уйгурски</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Лагман жареный, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман жареный</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card notranslate" translate="no"><img decoding="async" alt="Манты 3 штуки — 250 ₽, манты 5 штук — 375 ₽" loading="lazy"><figcaption><span class="n">Манты</span><span class="p">250 / 375 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Куриная отбивная, 350 ₽" loading="lazy"><figcaption><span class="n">Куриная отбивная</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Острое мясо, 500 ₽" loading="lazy"><figcaption><span class="n">Острое мясо</span><span class="p">500 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Мясо с овощами, 500 ₽" loading="lazy"><figcaption><span class="n">Мясо с овощами</span><span class="p">500 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Сильтама с гарниром, 400 ₽" loading="lazy"><figcaption><span class="n">Сильтама (с гарниром)</span><span class="p">400 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Сильтама без гарнира, 450 ₽" loading="lazy"><figcaption><span class="n">Сильтама (без гарнира)</span><span class="p">450 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Гуляш ассорти, 400 ₽" loading="lazy"><figcaption><span class="n">Гуляш ассорти</span><span class="p">400 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Мясо по-чешски, 350 ₽" loading="lazy"><figcaption><span class="n">Мясо по-чешски</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Бифштекс, 350 ₽" loading="lazy"><figcaption><span class="n">Бифштекс</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Котлеты по-киевски, 350 ₽" loading="lazy"><figcaption><span class="n">Котлеты по-киевски</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Шницель, 350 ₽" loading="lazy"><figcaption><span class="n">Шницель</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Рулет куриный, 350 ₽" loading="lazy"><figcaption><span class="n">Рулет куриный</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Плов комбо, 500 ₽, акция" loading="lazy"><i aria-hidden="true" style="left:21%;top:75%;width:34.5%;height:25%"></i></div><figcaption><span class="n">Плов комбо<span class="new sale">Акция</span></span><span class="p">500 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Плов, 400 ₽" loading="lazy"><i aria-hidden="true" style="left:23.5%;top:73%;width:40.5%;height:24%"></i></div><figcaption><span class="n">Плов</span><span class="p">400 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Казан кебаб, 450 ₽" loading="lazy"><i aria-hidden="true" style="left:75.5%;top:68%;width:43%;height:25%"></i></div><figcaption><span class="n">Казан кебаб</span><span class="p">450 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Курутоб, 450 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:73%;width:38.5%;height:25%"></i></div><figcaption><span class="n">Курутоб</span><span class="p">450 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Лагман по-уйгурски, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:25%;top:75%;width:39%;height:24%"></i></div><figcaption><span class="n">Лагман по-уйгурски</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Лагман жареный, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:76%;top:75%;width:43.5%;height:24%"></i></div><figcaption><span class="n">Лагман жареный</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card notranslate" translate="no"><div class="photo"><img decoding="async" alt="Манты 3 штуки — 250 ₽, манты 5 штук — 375 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:76%;width:38.5%;height:23%"></i></div><figcaption><span class="n">Манты</span><span class="p">250 / 375 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Куриная отбивная, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:75%;width:38.5%;height:23%"></i></div><figcaption><span class="n">Куриная отбивная</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Острое мясо, 500 ₽" loading="lazy"><i aria-hidden="true" style="left:19.5%;top:66%;width:33.5%;height:19%"></i></div><figcaption><span class="n">Острое мясо</span><span class="p">500 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Мясо с овощами, 500 ₽" loading="lazy"><i aria-hidden="true" style="left:81.5%;top:66%;width:33%;height:20%"></i></div><figcaption><span class="n">Мясо с овощами</span><span class="p">500 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Сильтама с гарниром, 400 ₽" loading="lazy"><i aria-hidden="true" style="left:77%;top:71%;width:41%;height:24%"></i></div><figcaption><span class="n">Сильтама (с гарниром)</span><span class="p">400 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Сильтама без гарнира, 450 ₽" loading="lazy"><i aria-hidden="true" style="left:24%;top:72%;width:40.5%;height:24%"></i></div><figcaption><span class="n">Сильтама (без гарнира)</span><span class="p">450 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Гуляш ассорти, 400 ₽" loading="lazy"><i aria-hidden="true" style="left:80.5%;top:70%;width:34.5%;height:20%"></i></div><figcaption><span class="n">Гуляш ассорти</span><span class="p">400 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Мясо по-чешски, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:75%;width:39%;height:24%"></i></div><figcaption><span class="n">Мясо по-чешски</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Бифштекс, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:76.5%;top:69%;width:41.5%;height:24%"></i></div><figcaption><span class="n">Бифштекс</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Котлеты по-киевски, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:72%;width:37.5%;height:23%"></i></div><figcaption><span class="n">Котлеты по-киевски</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шницель, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:79.5%;top:66%;width:36%;height:21%"></i></div><figcaption><span class="n">Шницель</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Рулет куриный, 350 ₽" loading="lazy"><i aria-hidden="true" style="left:22%;top:70%;width:37%;height:22%"></i></div><figcaption><span class="n">Рулет куриный</span><span class="p">350 ₽</span></figcaption></figure>
       </div>
     </section>
 
@@ -236,73 +241,73 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
       <div class="grid">
         <figure class="card"><img data-photo-file="bahor-v1" decoding="async" alt="Бахор, 170 ₽" loading="lazy"><figcaption><span class="n">Бахор<span class="new">Новинка</span></span><span class="p">170 ₽</span></figcaption></figure>
         <figure class="card"><img data-photo-file="kuritsa-shuba-v1" decoding="async" alt="Курица под шубой, 170 ₽" loading="lazy"><figcaption><span class="n">Курица под шубой<span class="new">Новинка</span></span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Цезарь с курицей, 200 ₽" loading="lazy"><figcaption><span class="n">Цезарь с курицей</span><span class="p">200 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Греческий, 170 ₽" loading="lazy"><figcaption><span class="n">Греческий</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Тайский, 230 ₽" loading="lazy"><figcaption><span class="n">Тайский</span><span class="p">230 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Оливье, 180 ₽" loading="lazy"><figcaption><span class="n">Оливье</span><span class="p">180 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Мужской каприз, 200 ₽" loading="lazy"><figcaption><span class="n">Мужской каприз</span><span class="p">200 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Гнездо глухаря, 200 ₽" loading="lazy"><figcaption><span class="n">Гнездо глухаря</span><span class="p">200 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Ачик чук, 170 ₽" loading="lazy"><figcaption><span class="n">Ачик чук</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Салат из сузьмы, 170 ₽" loading="lazy"><figcaption><span class="n">Салат из сузьмы</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Винегрет, 170 ₽" loading="lazy"><figcaption><span class="n">Винегрет</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Летний, 150 ₽" loading="lazy"><figcaption><span class="n">Летний</span><span class="p">150 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Салат из капусты, 150 ₽" loading="lazy"><figcaption><span class="n">Салат из капусты</span><span class="p">150 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Морковь по-корейски, 150 ₽" loading="lazy"><figcaption><span class="n">Морковь по-корейски</span><span class="p">150 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Цезарь с курицей, 200 ₽" loading="lazy"><i aria-hidden="true" style="left:33.5%;top:62%;width:43%;height:24%"></i></div><figcaption><span class="n">Цезарь с курицей</span><span class="p">200 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Греческий, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:73%;top:70%;width:46%;height:27%"></i></div><figcaption><span class="n">Греческий</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Тайский, 230 ₽" loading="lazy"><i aria-hidden="true" style="left:73%;top:69%;width:45.5%;height:28%"></i></div><figcaption><span class="n">Тайский</span><span class="p">230 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Оливье, 180 ₽" loading="lazy"><i aria-hidden="true" style="left:72%;top:71%;width:48%;height:28%"></i></div><figcaption><span class="n">Оливье</span><span class="p">180 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Мужской каприз, 200 ₽" loading="lazy"><i aria-hidden="true" style="left:47%;top:74%;width:34%;height:33%"></i></div><figcaption><span class="n">Мужской каприз</span><span class="p">200 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Гнездо глухаря, 200 ₽" loading="lazy"><i aria-hidden="true" style="left:64%;top:65%;width:48%;height:26%"></i></div><figcaption><span class="n">Гнездо глухаря</span><span class="p">200 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Ачик чук, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:28%;top:65%;width:43.5%;height:25%"></i></div><figcaption><span class="n">Ачик чук</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Салат из сузьмы, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:31.5%;top:71%;width:41%;height:23%"></i></div><figcaption><span class="n">Салат из сузьмы</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Винегрет, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:27%;top:67%;width:43%;height:24%"></i></div><figcaption><span class="n">Винегрет</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Летний, 150 ₽" loading="lazy"><i aria-hidden="true" style="left:73%;top:70%;width:45.5%;height:27%"></i></div><figcaption><span class="n">Летний</span><span class="p">150 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Салат из капусты, 150 ₽" loading="lazy"><i aria-hidden="true" style="left:72.5%;top:72%;width:46.5%;height:28%"></i></div><figcaption><span class="n">Салат из капусты</span><span class="p">150 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Морковь по-корейски, 150 ₽" loading="lazy"><i aria-hidden="true" style="left:71%;top:70%;width:48%;height:27%"></i></div><figcaption><span class="n">Морковь по-корейски</span><span class="p">150 ₽</span></figcaption></figure>
       </div>
     </section>
 
     <section id="vypechka">
       <h2>Выпечка <small>из тандыра</small></h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Самса из тандыра с курицей, 120 ₽" loading="lazy"><figcaption><span class="n">Самса из тандыра с курицей</span><span class="p">120 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Самса из тандыра с говядиной, 120 ₽" loading="lazy"><figcaption><span class="n">Самса из тандыра с говядиной</span><span class="p">120 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Самса из тандыра с рёбрышком, 230 ₽" loading="lazy"><figcaption><span class="n">Самса из тандыра с рёбрышком</span><span class="p">230 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Фатир, 170 ₽" loading="lazy"><figcaption><span class="n">Фатир</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Катлама с зеленью, 150 ₽" loading="lazy"><figcaption><span class="n">Катлама с зеленью</span><span class="p">150 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Лепёшка, целая 60 ₽, половина 30 ₽" loading="lazy"><figcaption><span class="n">Лепёшка (целая / половина)</span><span class="p">60 / 30 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Сосиска в тесте, 70 ₽" loading="lazy"><figcaption><span class="n">Сосиска в тесте</span><span class="p">70 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Самса из тандыра с курицей, 120 ₽" loading="lazy"><i aria-hidden="true" style="left:73.5%;top:64%;width:43.5%;height:27%"></i></div><figcaption><span class="n">Самса из тандыра с курицей</span><span class="p">120 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Самса из тандыра с говядиной, 120 ₽" loading="lazy"><i aria-hidden="true" style="left:69.5%;top:62%;width:37.5%;height:26%"></i></div><figcaption><span class="n">Самса из тандыра с говядиной</span><span class="p">120 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Самса из тандыра с рёбрышком, 230 ₽" loading="lazy"><i aria-hidden="true" style="left:30.5%;top:66%;width:43%;height:26%"></i></div><figcaption><span class="n">Самса из тандыра с рёбрышком</span><span class="p">230 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Фатир, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:79.5%;top:46%;width:33.5%;height:23%"></i></div><figcaption><span class="n">Фатир</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Катлама с зеленью, 150 ₽" loading="lazy"><i aria-hidden="true" style="left:72.5%;top:68%;width:45.5%;height:28%"></i></div><figcaption><span class="n">Катлама с зеленью</span><span class="p">150 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Лепёшка, целая 60 ₽, половина 30 ₽" loading="lazy"><i aria-hidden="true" style="left:76%;top:57%;width:41.5%;height:26%"></i></div><figcaption><span class="n">Лепёшка (целая / половина)</span><span class="p">60 / 30 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Сосиска в тесте, 70 ₽" loading="lazy"><i aria-hidden="true" style="left:26%;top:64%;width:41.5%;height:27%"></i></div><figcaption><span class="n">Сосиска в тесте</span><span class="p">70 ₽</span></figcaption></figure>
       </div>
     </section>
 
     <section id="goryachie">
       <h2>Горячие напитки</h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Чай, 40 ₽" loading="lazy"><figcaption><span class="n">Чай</span><span class="p">40 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Чайник чая, чёрный или зелёный, 1 л, 80 ₽" loading="lazy"><figcaption><span class="n">Чайник чая, чёрный / зелёный 1 л</span><span class="p">80 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Чай марокканский, 300 ₽" loading="lazy"><figcaption><span class="n">Чай марокканский</span><span class="p">300 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Чай, 40 ₽" loading="lazy"><i aria-hidden="true" style="left:78.5%;top:60%;width:37.5%;height:26%"></i></div><figcaption><span class="n">Чай</span><span class="p">40 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Чайник чая, чёрный или зелёный, 1 л, 80 ₽" loading="lazy"><i aria-hidden="true" style="left:74.5%;top:69%;width:41%;height:24%"></i></div><figcaption><span class="n">Чайник чая, чёрный / зелёный 1 л</span><span class="p">80 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Чай марокканский, 300 ₽" loading="lazy"><i aria-hidden="true" style="left:25%;top:67%;width:39%;height:27%"></i></div><figcaption><span class="n">Чай марокканский</span><span class="p">300 ₽</span></figcaption></figure>
       </div>
     </section>
 
     <section id="holodnye">
       <h2>Холодные напитки</h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Айран или компот 0,33 л, 80 ₽" loading="lazy"><figcaption><span class="n">Айран / компот 0,33 л</span><span class="p">80 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Сок Могох, 170 ₽" loading="lazy"><figcaption><span class="n">Сок «Могох»</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Лимонад Cristal 0,5 л, 130 ₽" loading="lazy"><figcaption><span class="n">Лимонад Cristal 0,5 л</span><span class="p">130 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Лимонад Flavis: 0,5 л 140 ₽, 1,25 л 230 ₽" loading="lazy"><figcaption><span class="n">Лимонад Flavis 0,5 / 1,25 л</span><span class="p">140 / 230 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="RC Cola: 0,5 л 130 ₽, 1 л 180 ₽, 1,5 л 250 ₽" loading="lazy"><figcaption><span class="n">RC Cola 0,5 / 1 / 1,5 л</span><span class="p">130 / 180 / 250 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Айран или компот 0,33 л, 80 ₽" loading="lazy"><i aria-hidden="true" style="left:24.5%;top:74%;width:37.5%;height:25%"></i></div><figcaption><span class="n">Айран / компот 0,33 л</span><span class="p">80 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Сок Могох, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:23%;top:60%;width:37.5%;height:24%"></i></div><figcaption><span class="n">Сок «Могох»</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Лимонад Cristal 0,5 л, 130 ₽" loading="lazy"><i aria-hidden="true" style="left:76.5%;top:62%;width:34.5%;height:24%"></i><i aria-hidden="true" style="left:76%;top:15.5%;width:37%;height:14%"></i></div><figcaption><span class="n">Лимонад Cristal 0,5 л</span><span class="p">130 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Лимонад Flavis: 0,5 л 140 ₽, 1,25 л 230 ₽" loading="lazy"><i aria-hidden="true" style="left:73%;top:68%;width:49%;height:29%"></i></div><figcaption><span class="n">Лимонад Flavis 0,5 / 1,25 л</span><span class="p">140 / 230 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="RC Cola: 0,5 л 130 ₽, 1 л 180 ₽, 1,5 л 250 ₽" loading="lazy"><i aria-hidden="true" style="left:24%;top:65%;width:42%;height:40%"></i></div><figcaption><span class="n">RC Cola 0,5 / 1 / 1,5 л</span><span class="p">130 / 180 / 250 ₽</span></figcaption></figure>
       </div>
     </section>
 
     <section id="shashlyk">
       <h2>Шашлык и стейки</h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Стейк из баранины, 550 ₽" loading="lazy"><figcaption><span class="n">Стейк из баранины</span><span class="p">550 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Стейк из говядины, 550 ₽" loading="lazy"><figcaption><span class="n">Стейк из говядины</span><span class="p">550 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Шашлык из баранины, 430 ₽" loading="lazy"><figcaption><span class="n">Шашлык из баранины</span><span class="p">430 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Шашлык из говядины, 380 ₽" loading="lazy"><figcaption><span class="n">Шашлык из говядины</span><span class="p">380 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Шашлык «Нежный», 280 ₽" loading="lazy"><figcaption><span class="n">Шашлык «Нежный»</span><span class="p">280 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Шашлык из куриного филе, 250 ₽" loading="lazy"><figcaption><span class="n">Куриное филе</span><span class="p">250 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Люля-кебаб из говядины, 200 ₽" loading="lazy"><figcaption><span class="n">Люля-кебаб (говядина)</span><span class="p">200 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Люля-кебаб из баранины, 250 ₽" loading="lazy"><figcaption><span class="n">Люля-кебаб (баранина)</span><span class="p">250 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Куриные крылья, 200 ₽" loading="lazy"><figcaption><span class="n">Куриные крылья</span><span class="p">200 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Стейк из баранины, 550 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:83%;width:47%;height:23%"></i></div><figcaption><span class="n">Стейк из баранины</span><span class="p">550 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Стейк из говядины, 550 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:84%;width:44%;height:23%"></i></div><figcaption><span class="n">Стейк из говядины</span><span class="p">550 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шашлык из баранины, 430 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:83%;width:47%;height:24%"></i></div><figcaption><span class="n">Шашлык из баранины</span><span class="p">430 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шашлык из говядины, 380 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:83%;width:46%;height:23%"></i></div><figcaption><span class="n">Шашлык из говядины</span><span class="p">380 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шашлык «Нежный», 280 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:83%;width:46%;height:23%"></i></div><figcaption><span class="n">Шашлык «Нежный»</span><span class="p">280 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Шашлык из куриного филе, 250 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:84%;width:47%;height:23%"></i></div><figcaption><span class="n">Куриное филе</span><span class="p">250 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Люля-кебаб из говядины, 200 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:84%;width:46%;height:23%"></i></div><figcaption><span class="n">Люля-кебаб (говядина)</span><span class="p">200 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Люля-кебаб из баранины, 250 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:84%;width:44%;height:23%"></i></div><figcaption><span class="n">Люля-кебаб (баранина)</span><span class="p">250 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Куриные крылья, 200 ₽" loading="lazy"><i aria-hidden="true" style="left:50%;top:84%;width:46%;height:23%"></i></div><figcaption><span class="n">Куриные крылья</span><span class="p">200 ₽</span></figcaption></figure>
       </div>
     </section>
 
     <section id="garniry">
       <h2>Гарниры <small>по 150 ₽</small></h2>
       <div class="garn">
-        <figure class="card tall"><img decoding="async" alt="Гарниры по 150 ₽: гречка, макароны, пюре, рис, картофель фри. Еда с собой в тару +20 ₽" loading="lazy"></figure>
+        <figure class="card tall"><div class="photo"><img decoding="async" alt="Гарниры по 150 ₽: гречка, макароны, пюре, рис, картофель фри. Еда с собой в тару +20 ₽" loading="lazy"><i aria-hidden="true" style="left:26%;top:31.6%;width:32%;height:6.5%"></i><i aria-hidden="true" style="left:73.5%;top:31.6%;width:32%;height:6.5%"></i><i aria-hidden="true" style="left:26%;top:61.6%;width:32%;height:6.5%"></i><i aria-hidden="true" style="left:73.5%;top:61.6%;width:32%;height:6.5%"></i><i aria-hidden="true" style="left:32%;top:81.5%;width:28%;height:7%"></i><i aria-hidden="true" style="left:72.5%;top:93%;width:33.5%;height:7%"></i></div></figure>
         <ul class="plist">
           <li><span>Гречка</span><b>150 ₽</b></li>
           <li><span>Макароны</span><b>150 ₽</b></li>
@@ -327,13 +332,13 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     <section id="deserty">
       <h2>Десерты</h2>
       <div class="grid">
-        <figure class="card"><img decoding="async" alt="Десерты, кусочек торта, 170 ₽" loading="lazy"><figcaption><span class="n">Торты (кусочек на выбор)</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Трайфл «Кайфл», 250 ₽, новинка" loading="lazy"><figcaption><span class="n">Трайфл «Кайфл»<span class="new">Новинка</span></span><span class="p">250 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Трайфл «Кайфл» большой, 650 ₽, новинка" loading="lazy"><figcaption><span class="n">Трайфл «Кайфл» большой<span class="new">Новинка</span></span><span class="p">650 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Холодная пахлава, 170 ₽" loading="lazy"><figcaption><span class="n">Холодная пахлава</span><span class="p">170 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Пахлава, 120 ₽" loading="lazy"><figcaption><span class="n">Пахлава</span><span class="p">120 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Пахлава мини, 40 ₽" loading="lazy"><figcaption><span class="n">Пахлава мини</span><span class="p">40 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Ватрушка, 100 ₽" loading="lazy"><figcaption><span class="n">Ватрушка</span><span class="p">100 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Десерты, кусочек торта, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:79.5%;top:47%;width:33%;height:25%"></i></div><figcaption><span class="n">Торты (кусочек на выбор)</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Трайфл «Кайфл», 250 ₽, новинка" loading="lazy"><i aria-hidden="true" style="left:67.5%;top:56%;width:42.5%;height:23%"></i></div><figcaption><span class="n">Трайфл «Кайфл»<span class="new">Новинка</span></span><span class="p">250 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Трайфл «Кайфл» большой, 650 ₽, новинка" loading="lazy"><i aria-hidden="true" style="left:30%;top:63%;width:42.5%;height:26%"></i></div><figcaption><span class="n">Трайфл «Кайфл» большой<span class="new">Новинка</span></span><span class="p">650 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Холодная пахлава, 170 ₽" loading="lazy"><i aria-hidden="true" style="left:26.5%;top:63%;width:43.5%;height:28%"></i></div><figcaption><span class="n">Холодная пахлава</span><span class="p">170 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Пахлава, 120 ₽" loading="lazy"><i aria-hidden="true" style="left:76%;top:54%;width:41%;height:29%"></i></div><figcaption><span class="n">Пахлава</span><span class="p">120 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Пахлава мини, 40 ₽" loading="lazy"><i aria-hidden="true" style="left:27%;top:64%;width:43.5%;height:28%"></i></div><figcaption><span class="n">Пахлава мини</span><span class="p">40 ₽</span></figcaption></figure>
+        <figure class="card"><div class="photo"><img decoding="async" alt="Ватрушка, 100 ₽" loading="lazy"><i aria-hidden="true" style="left:25%;top:54%;width:43.5%;height:30%"></i></div><figcaption><span class="n">Ватрушка</span><span class="p">100 ₽</span></figcaption></figure>
       </div>
     </section>
   </div>
