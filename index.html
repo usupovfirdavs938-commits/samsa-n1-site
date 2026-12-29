@@ -202,6 +202,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
         <figure class="card"><img decoding="async" alt="Солянка, 300 ₽" loading="lazy"><figcaption><span class="n">Солянка</span><span class="p">300 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Пельмени с бульоном, 300 ₽" loading="lazy"><figcaption><span class="n">Пельмени с бульоном</span><span class="p">300 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Суп лапша по-татарски, 250 ₽" loading="lazy"><figcaption><span class="n">Суп лапша по-татарски</span><span class="p">250 ₽</span></figcaption></figure>
+        <figure class="card"><img data-vtorye-index="6" decoding="async" alt="Лагман домашний, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман домашний</span><span class="p">350 ₽</span></figcaption></figure>
+        <figure class="card"><img data-vtorye-index="9" decoding="async" alt="Пельмени с овощами, 300 ₽" loading="lazy"><figcaption><span class="n">Пельмени с овощами</span><span class="p">300 ₽</span></figcaption></figure>
       </div>
     </section>
 
@@ -214,10 +216,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
         <figure class="card"><img decoding="async" alt="Курутоб, 450 ₽" loading="lazy"><figcaption><span class="n">Курутоб</span><span class="p">450 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Лагман по-уйгурски, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман по-уйгурски</span><span class="p">350 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Лагман жареный, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман жареный</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Лагман домашний, 350 ₽" loading="lazy"><figcaption><span class="n">Лагман домашний</span><span class="p">350 ₽</span></figcaption></figure>
         <figure class="card notranslate" translate="no"><img decoding="async" alt="Манты 3 штуки — 250 ₽, манты 5 штук — 375 ₽" loading="lazy"><figcaption><span class="n">Манты</span><span class="p">250 / 375 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Куриная отбивная, 350 ₽" loading="lazy"><figcaption><span class="n">Куриная отбивная</span><span class="p">350 ₽</span></figcaption></figure>
-        <figure class="card"><img decoding="async" alt="Пельмени с овощами, 300 ₽" loading="lazy"><figcaption><span class="n">Пельмени с овощами</span><span class="p">300 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Острое мясо, 500 ₽" loading="lazy"><figcaption><span class="n">Острое мясо</span><span class="p">500 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Мясо с овощами, 500 ₽" loading="lazy"><figcaption><span class="n">Мясо с овощами</span><span class="p">500 ₽</span></figcaption></figure>
         <figure class="card"><img decoding="async" alt="Сильтама с гарниром, 400 ₽" loading="lazy"><figcaption><span class="n">Сильтама (с гарниром)</span><span class="p">400 ₽</span></figcaption></figure>
@@ -394,8 +394,14 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   filterMenu();
   const batches=new Map();
   async function loadPhotos(img){
-    const section=img.closest('section');
-    const photos=img.dataset.photoFile?[img]:Array.from(section.querySelectorAll('img:not([data-photo-file])'));
+    const section=img.hasAttribute('data-vtorye-index') ? document.getElementById('vtorye') : img.closest('section');
+    const photos=img.dataset.photoFile?[img]:Array.from(section.querySelectorAll('img:not([data-photo-file]):not([data-vtorye-index])'));
+    // Preserve the original order in the second-course photo files.
+    if(section.id==='vtorye' && !img.dataset.photoFile){
+      document.querySelectorAll('img[data-vtorye-index]').forEach(photo=>{
+        photos.splice(Number(photo.dataset.vtoryeIndex),0,photo);
+      });
+    }
     const index=Math.floor(photos.indexOf(img)/5);
     const url='menu/'+(img.dataset.photoFile||section.id+'-v1-'+index)+'.json';
     if(batches.has(url))return;
